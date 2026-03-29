@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UPSC Knowledge Hub</title>
+
+<!-- Leaflet Map CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    background: #020617;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+nav h2 {
+    margin: 0;
+    color: #38bdf8;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 50px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: #38bdf8;
+}
+
+/* CARDS */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: #334155;
+}
+
+/* MAP */
+#map {
+    height: 400px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+/* SECTION */
+.section {
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>🌍 Knowledge Hub</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#history">History</a>
+        <a href="#geography">Geography</a>
+        <a href="#mapSection">Maps</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Master History & Geography</h1>
+    <p>Your Ultimate UPSC Learning Platform</p>
+</div>
+
+<!-- SECTIONS -->
+<div class="container">
+
+    <div class="card" onclick="showContent('indianHistory')">
+        🏛️ Indian History
+    </div>
+
+    <div class="card" onclick="showContent('worldHistory')">
+        🌎 World History
+    </div>
+
+    <div class="card" onclick="showContent('indianGeo')">
+        🗺️ Indian Geography
+    </div>
+
+    <div class="card" onclick="showContent('worldGeo')">
+        🌍 World Geography
+    </div>
+
+</div>
+
+<!-- CONTENT DISPLAY -->
+<div class="section" id="content">
+    <h2>Select a topic to learn</h2>
+</div>
+
+<!-- MAP SECTION -->
+<div class="section" id="mapSection">
+    <h2>🌍 Interactive Map Learning</h2>
+    <div id="map"></div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+// CONTENT SYSTEM
+function showContent(topic) {
+    let content = document.getElementById("content");
+
+    if(topic === "indianHistory") {
+        content.innerHTML = `
+        <h2>Indian History</h2>
+        <p>Ancient, Medieval, Modern India</p>
+        <ul>
+            <li>Indus Valley Civilization</li>
+            <li>Vedic Period</li>
+            <li>Gupta Empire</li>
+        </ul>`;
+    }
+
+    if(topic === "worldHistory") {
+        content.innerHTML = `
+        <h2>World History</h2>
+        <ul>
+            <li>French Revolution</li>
+            <li>World War 1 & 2</li>
+            <li>Industrial Revolution</li>
+        </ul>`;
+    }
+
+    if(topic === "indianGeo") {
+        content.innerHTML = `
+        <h2>Indian Geography</h2>
+        <ul>
+            <li>Himalayas</li>
+            <li>Rivers of India</li>
+            <li>Monsoon System</li>
+        </ul>`;
+    }
+
+    if(topic === "worldGeo") {
+        content.innerHTML = `
+        <h2>World Geography</h2>
+        <ul>
+            <li>Continents</li>
+            <li>Oceans</li>
+            <li>Climate Zones</li>
+        </ul>`;
+    }
+}
+
+
+// MAP INITIALIZATION
+var map = L.map('map').setView([20.5937, 78.9629], 3);
+
+// MAP LAYER
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: 'Map data © OpenStreetMap'
+}).addTo(map);
+
+// IMPORTANT LOCATIONS (FOR UPSC)
+L.marker([25.5941, 85.1376]).addTo(map)
+    .bindPopup("Patliputra - Mauryan Capital");
+
+L.marker([30.7333, 76.7794]).addTo(map)
+    .bindPopup("Indus Valley Region");
+
+L.marker([48.8566, 2.3522]).addTo(map)
+    .bindPopup("Paris - French Revolution");
+
+L.marker([41.9028, 12.4964]).addTo(map)
+    .bindPopup("Rome - Roman Empire");
+
+
+// CLICK EVENT (LEARNING MODE)
+map.on('click', function(e) {
+    alert("Latitude: " + e.latlng.lat + ", Longitude: " + e.latlng.lng);
+});
+
+</script>
+
+</body>
+</html>
